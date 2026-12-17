@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme static {
+  --font-display: "Anton", sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+  --font-hand: "Caveat", cursive;
+
+  --color-paper: #FAF8F5;
+  --color-ink: #1E1E1E;
+  --color-grid: #E6E1D6;
+  --color-pill-blue: #1D4ED8;
+  --color-pill-bg: #EFF6FF;
+  --color-sticky-yellow: #FEF08A;
+  --color-sticky-mint: #BBF7D0;
+  --color-sticky-peach: #FED7AA;
+  --color-sticky-sky: #BAE6FD;
+  --color-sticky-pink: #FBCFE8;
+  --color-white: #FFFFFF;
+
+  --shadow-retro: 4px 4px 0px #1E1E1E;
+  --shadow-retro-sm: 2px 2px 0px #1E1E1E;
+  --shadow-retro-lg: 6px 6px 0px #1E1E1E;
+}
+
+@source inline("bg-graph-paper retro-shadow retro-shadow-sm retro-shadow-lg no-scrollbar");
+
+@utility bg-graph-paper {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@utility retro-shadow {
+  box-shadow: var(--shadow-retro);
+}
+
+@utility retro-shadow-sm {
+  box-shadow: var(--shadow-retro-sm);
+}
+
+@utility retro-shadow-lg {
+  box-shadow: var(--shadow-retro-lg);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-block: 5rem;
+    scrollbar-gutter: stable;
+  }
+
+  html:has(.case-study-dialog[open]) {
+    overflow-y: hidden;
+  }
+
+  html:has([data-floating-navbar]) {
+    --nav-clearance: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    scroll-padding-block: 1.25rem var(--nav-clearance);
+
+    @media (width >= 40rem) {
+      --nav-clearance: calc(6.25rem + env(safe-area-inset-top, 0px));
+      scroll-padding-block: var(--nav-clearance) 1.25rem;
+    }
+  }
+
+  body {
+    @apply bg-graph-paper font-sans text-ink;
+    min-height: 100dvh;
+    overflow-wrap: break-word;
+  }
+
+  /* Tailwind Preflight supplies border-box sizing and removes template spacing. */
+  img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  ::selection {
+    background-color: var(--color-sticky-yellow);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pill-blue);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .case-study-dialog::backdrop {
+    background: rgb(30 30 30 / 0.48);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .case-study-dialog::backdrop {
+      animation: case-study-backdrop-in 220ms ease-out both;
+    }
+
+    .case-study-dialog[data-closing]::backdrop {
+      animation: case-study-backdrop-out 180ms ease-in both;
+    }
+  }
+}
+
+@keyframes case-study-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes case-study-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
